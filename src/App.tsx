@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Folder, File, FolderPlus, FilePlus, Edit2, Trash2, ChevronRight, ChevronDown } from 'lucide-react';
 
 type NodeType = 'file' | 'folder';
@@ -73,7 +73,7 @@ export default function App() {
     }
   }, [rootHandle]);
 
-  const addNode = async (parentId: string, type: NodeType, name: string, handle?: FileSystemHandle) => {
+  const addNode = async (_parentId: string, type: NodeType, name: string, handle?: FileSystemHandle) => {
     if (!rootHandle) return;
     
     try {
@@ -89,11 +89,11 @@ export default function App() {
     }
   };
   
-  const editNode = async (id: string, newName: string) => {
+  const editNode = async (_id: string, _newName: string) => {
     alert("Renaming is not directly supported by the File System Access API without copying contents.");
   };
 
-  const deleteNode = async (id: string, handle?: FileSystemHandle) => {
+  const deleteNode = async (id: string, _handle?: FileSystemHandle) => {
     if (!rootHandle) return;
     const parts = id.split('/');
     const name = parts[parts.length - 1];
@@ -237,12 +237,12 @@ function FileTree({ node, onAdd, onEdit, onDelete }: {
         <div style={{ display: 'flex', gap: '8px', opacity: 1 }}>
           {node.type === 'folder' && (
             <>
-              <FilePlus size={14} onClick={(e) => handleAdd(e, 'file')} title="New File" />
-              <FolderPlus size={14} onClick={(e) => handleAdd(e, 'folder')} title="New Folder" />
+              <FilePlus size={14} onClick={(e: any) => handleAdd(e, 'file')} />
+              <FolderPlus size={14} onClick={(e: any) => handleAdd(e, 'folder')} />
             </>
           )}
-          <Edit2 size={14} onClick={handleEdit} title="Edit" />
-          <Trash2 size={14} onClick={handleDelete} title="Delete" color="#e06c75" />
+          <Edit2 size={14} onClick={handleEdit} />
+          <Trash2 size={14} onClick={handleDelete} color="#e06c75" />
         </div>
       </div>
       
